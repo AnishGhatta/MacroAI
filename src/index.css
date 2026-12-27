@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("./assets/fonts/manrope-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("./assets/fonts/manrope-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("./assets/fonts/manrope-latin-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-brand: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-muted-surface: var(--muted-surface);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-active: var(--danger-active);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+  --color-water: var(--water);
+  --color-water-soft: var(--water-soft);
+  --color-water-border: var(--water-border);
+  --color-track: var(--track);
+  --color-overlay: var(--overlay);
+  --color-camera: var(--camera);
+  --color-on-camera: var(--on-camera);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+
+  --shadow-card: var(--shadow-card-value);
+  --shadow-elevated: var(--shadow-elevated-value);
+
+  --animate-step-forward: step-forward 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-step-back: step-back 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-dialog-in: dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-overlay-in: overlay-in 150ms ease-out;
+
+  @keyframes step-forward {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes step-back {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --page: #f4f6f3;
+  --surface: #f5f6f2;
+  --elevated: #ffffff;
+  --muted-surface: #e8ece6;
+  --fg: #111412;
+  --fg-secondary: #1d221e;
+  --muted: #3f4741;
+  --subtle: #5a635c;
+  --border: #d5dbd4;
+  --border-strong: #b7c0b6;
+  --accent: #bdf568;
+  --accent-hover: #aee84f;
+  --accent-active: #9fdc3c;
+  --on-accent: #111412;
+  --accent-text: #2f5c10;
+  --accent-soft: #e7f8c8;
+  --focus: #2f5c10;
+  --danger: #b42318;
+  --danger-hover: #912018;
+  --danger-active: #7a1a14;
+  --on-danger: #ffffff;
+  --danger-soft: #fde8e6;
+  --warning: #8a4b08;
+  --warning-soft: #f8edd9;
+  --warning-border: #e4c48a;
+  --success: #2f5c10;
+  --success-soft: #e7f8c8;
+  --protein: #4a7c12;
+  --carbs: #1d4ed8;
+  --fat: #c2410c;
+  --water: #0e7490;
+  --water-soft: #d7f3f8;
+  --water-border: #9ad4e0;
+  --track: #cfd6ce;
+  --overlay: rgb(17 20 18 / 0.48);
+  --camera: #111412;
+  --on-camera: #f5f6f2;
+  --chart-grid: #d5dbd4;
+  --chart-axis: #3f4741;
+  --shadow-card-value: 0 1px 2px rgb(17 20 18 / 0.05);
+  --shadow-elevated-value: 0 12px 32px rgb(17 20 18 / 0.12);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 450ms;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #101211;
+  --surface: #191c1b;
+  --elevated: #222624;
+  --muted-surface: #2a2e2c;
+  --fg: #f4f6f3;
+  --fg-secondary: #d5dbd6;
+  --muted: #a8b0aa;
+  --subtle: #a8b0aa;
+  --border: #303632;
+  --border-strong: #454c48;
+  --accent: #bdf568;
+  --accent-hover: #cdf888;
+  --accent-active: #d6fa9c;
+  --on-accent: #101211;
+  --accent-text: #bdf568;
+  --accent-soft: #24301c;
+  --focus: #bdf568;
+  --danger: #f97066;
+  --danger-hover: #fca5a0;
+  --danger-active: #fecaca;
+  --on-danger: #101211;
+  --danger-soft: #3a1d1b;
+  --warning: #f5c16c;
+  --warning-soft: #3a2c16;
+  --warning-border: #6b5224;
+  --success: #bdf568;
+  --success-soft: #24301c;
+  --protein: #bdf568;
+  --carbs: #7aa2ff;
+  --fat: #f0b429;
+  --water: #3ec8e0;
+  --water-soft: #16343a;
+  --water-border: #2a5d68;
+  --track: #5c6560;
+  --overlay: rgb(0 0 0 / 0.62);
+  --camera: #0b0d0c;
+  --on-camera: #f4f6f3;
+  --chart-grid: #3f4642;
+  --chart-axis: #c5cdc7;
+  --shadow-card-value: 0 1px 2px rgb(0 0 0 / 0.28);
+  --shadow-elevated-value: 0 16px 40px rgb(0 0 0 / 0.4);
+}
+
+html {
+  background: var(--page);
+  scroll-padding-top: 4.75rem;
+  scroll-padding-bottom: 6.75rem;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 1rem;
+    scroll-padding-bottom: 1rem;
+  }
+}
+
+body {
+  @apply bg-page text-fg antialiased;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+h1,
+h2,
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
